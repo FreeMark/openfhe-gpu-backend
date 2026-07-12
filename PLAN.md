@@ -1,4 +1,4 @@
-# OpenFHE GPU Backend — Plan
+# OpenFHE GPU Backend - Plan
 
 > Working title: **openfhe-gpu-backend** (codename candidates: "Lattice Forge",
 > "cuLattice"; final name TBD). MIT licensed, open source. Born 2026-07-11 out of
@@ -183,9 +183,15 @@ Integration sequence:
   the backend in the blind tier from two config keys (blind_gpu_recall, blind_gpu_binary), and
   optionally run the scorer as a resident daemon so each query is about 7 s instead of the
   one-shot about 29 s.
-- **P7 Hardening and release.** Precision and security validation across OpenFHE
-  versions, multi-GPU and larger-than-VRAM streaming, docs, MIT release, and an
-  upstream contribution offer where it fits (FIDESlib and OpenFHE communities).
+- **P7 Hardening and release. IN PROGRESS.** Done: a resident scorer daemon
+  (src/rlm_gpu_recalld.cu) that holds the corpus on the GPU and serves queries over a Unix
+  socket, sustaining about 7 s per query (proven: 5 of 5 exact through the real retriever
+  materialization); and config-driven activation (three default-inert keys blind_gpu_recall /
+  blind_gpu_socket / blind_gpu_binary wired through BlindTier, off by default). The project is
+  now a git repo with a README and MIT license. Remaining: larger-than-VRAM corpus tiling and
+  multi-GPU (beyond ~15,000 facts on one 24 GB card); precision and security validation across
+  OpenFHE point releases; the config page regeneration on deploy; and the public MIT release
+  plus an upstream contribution offer to the FIDESlib and OpenFHE communities.
 
 ## 8. Success metric
 

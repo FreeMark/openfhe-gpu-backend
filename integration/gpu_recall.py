@@ -12,7 +12,7 @@ Two backends, tried in order:
   * a one-shot binary (``rlm_gpu_recall``) that re-bridges the corpus per call (about 29 s).
 
 Trust boundary (unchanged from the blind store): the GPU (untrusted evaluator) receives only
-public material — the crypto context, storage public key, and public eval/rotation keys — plus
+public material - the crypto context, storage public key, and public eval/rotation keys - plus
 the encrypted corpus and the encrypted query. The master secret is used only to decrypt the
 already-homomorphically-computed scalar scores on the trusted host; the GPU never sees a secret
 and never decrypts.
@@ -57,7 +57,7 @@ class GPUBlindBackend:
         self._workdir = workdir or tempfile.mkdtemp(prefix="rlm_gpu_")
         self._keys_exported = False
 
-    # ── availability ────────────────────────────────────────────────────────────
+    # -- availability ------------------------------------------------------------
     def _daemon_up(self):
         if not self._socket_path:
             return False
@@ -85,7 +85,7 @@ class GPUBlindBackend:
                 return False
         return False
 
-    # ── scoring ───────────────────────────────────────────────────────────────────
+    # -- scoring -------------------------------------------------------------------
     def scores(self, query_vec):
         """Return ``[(fact_id, cosine), ...]`` (score-descending) computed on the GPU."""
         qbytes = self._blind.encrypt_unit_vector(query_vec)   # serialized query ciphertext

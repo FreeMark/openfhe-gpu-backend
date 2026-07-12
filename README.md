@@ -35,17 +35,17 @@ CPU reference to about 1e-11. A resident daemon holds the corpus on the GPU so e
 
 ## Trust boundary
 
-The GPU is a faster untrusted evaluator. It receives only public material — the crypto context, the
-public key, and the public evaluation and rotation keys — plus the encrypted corpus and the encrypted
+The GPU is a faster untrusted evaluator. It receives only public material - the crypto context, the
+public key, and the public evaluation and rotation keys - plus the encrypted corpus and the encrypted
 query. The secret key and the user passphrase never go to the GPU, which never decrypts. The blind
 property (the store computes on ciphertext it cannot read) is preserved unchanged.
 
 ## Layout
 
-- `PLAN.md` — vision, invariants, measured results, phases P0 through P7.
-- `src/` — the native scorers: `rlm_gpu_recall.cu` (one-shot), `rlm_gpu_recalld.cu` (resident daemon),
+- `PLAN.md` - vision, invariants, measured results, phases P0 through P7.
+- `src/` - the native scorers: `rlm_gpu_recall.cu` (one-shot), `rlm_gpu_recalld.cu` (resident daemon),
   a minimal `sqlite3_shim.h`, and a CMake that builds both.
-- `integration/` — the `resonant_lattice` wiring: `gpu_recall.py` (the `GPUBlindBackend` adapter),
+- `integration/` - the `resonant_lattice` wiring: `gpu_recall.py` (the `GPUBlindBackend` adapter),
   demos, and `README.md` describing the seam and config-driven activation.
 
 ## Build (dev node: CUDA 13.2, gcc/g++ 13)
